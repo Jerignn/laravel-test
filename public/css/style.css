@@ -1,0 +1,28 @@
+.products-table td,
+.products-table th {
+    white-space: nowrap;
+}
+
+.products-table td:first-child {
+    white-space: normal;
+    min-width: 12rem;
+}
+
+.products-table .text-end,
+#sum-total {
+    font-variant-numeric: tabular-nums;
+}
+
+.products-table input {
+    min-width: 7rem;
+}
+
+.products-table .table-active td {
+    vertical-align: top;
+}
+
+@media (min-width: 768px) {
+    .form-actions {
+        padding-top: 2rem;
+    }
+}
