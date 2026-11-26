@@ -1,58 +1,48 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Product Inventory (Laravel skills test)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> **Disclosure:** This solution was written by Claude (Anthropic's AI assistant) at the applicant's request.
+> It is submitted with this note because the test asks for any outside work to be disclosed and cited.
+> Commits made by Claude are marked with a `Co-Authored-By: Claude` line.
 
-## About Laravel
+A page with a form (Product name, Quantity in stock, Price per item). Each submission is saved to
+`storage/app/products.json` and the table below the form updates over Ajax, without a page reload.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Columns: Product name, Quantity in stock, Price per item, Datetime submitted, Total value number
+  (quantity × price). Rows are ordered by the date and time they were submitted, oldest first.
+- The last row shows the sum of all Total value numbers.
+- Edit any row in place: Edit → Save. Enter saves, Esc cancels. Editing keeps the original submission time.
+- Laravel validation. Errors are shown under the matching field.
+- Bootstrap 5.3.3 is bundled in `public/vendor/bootstrap`, so no CDN is needed.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Run from the zip
 
-## Learning Laravel
+The zip already contains `vendor/` and `.env`, so nothing needs to be installed or edited.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Quickest:** in the extracted folder run `php artisan serve` and open http://127.0.0.1:8000
+- **Web server:** point the document root to the `public/` folder. If the folder is extracted straight
+  into the web root on Apache, the root `.htaccess` sends requests to `public/`.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Requirements: PHP 8.3 or newer. `storage/` and `bootstrap/cache/` must be writable by the web server.
+No database is needed.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Run from the git repository
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Where things are
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| File | Purpose |
+| --- | --- |
+| `routes/web.php` | `GET /` page, `GET /products` list, `POST /products` add, `PUT /products/{id}` edit |
+| `app/Http/Controllers/ProductController.php` | Validation, reading and writing the JSON file, totals and sorting |
+| `resources/views/products.blade.php` | The page: form and table (Bootstrap) |
+| `public/js/products.js` | Ajax (fetch), table rendering and inline editing |
+| `public/css/style.css` | A few styles on top of Bootstrap |
+| `storage/app/products.json` | Saved submissions (created on the first save) |
